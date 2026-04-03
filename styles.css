@@ -1,0 +1,753 @@
+/* =========================================
+   1. IMPORTACIÓN DE FUENTES Y VARIABLES
+========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap');
+
+:root {
+  /* Paleta de Colores */
+  --verde-muni: #2e8b57;
+  --verde-claro: #e3f2e3;
+  --violeta-principal: #8a2be2;
+  --violeta-secundario: #9370db;
+  --violeta-claro: #f3e5f5;
+  --blanco: #ffffff;
+  --gris-oscuro: #222222;
+  --gris-medio: #666666;
+  --gris-claro: #f4f4f4;
+  --gris-borde: #cccccc;
+
+  /* Efectos */
+  --gradiente-principal: linear-gradient(135deg, var(--verde-muni) 0%, var(--violeta-principal) 100%);
+  --sombra-suave: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --sombra-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+  --transicion: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --radio-borde: 16px;
+}
+
+/* =========================================
+   2. ESTILOS GLOBALES
+========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--blanco);
+  color: var(--gris-oscuro);
+  font-family: 'Open Sans', sans-serif;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Estilos de Botones Globales */
+button, .btn-calendario, .btn-descargar, form button {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px !important;
+  cursor: pointer;
+  transition: var(--transicion);
+  padding: 12px 30px !important;
+  text-transform: uppercase;
+  font-size: 0.9rem !important;
+  letter-spacing: 1px;
+  background: var(--gradiente-principal) !important;
+  color: var(--blanco) !important;
+  box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+}
+
+button:hover, .btn-calendario:hover, .btn-descargar:hover, form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(138, 43, 226, 0.5);
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  background: #ccc !important;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================================
+   3. HEADER Y NAV
+========================================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 5%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 70px;
+}
+
+.logo img {
+  height: 60px;
+  width: auto;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--gris-oscuro);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  position: relative;
+  transition: var(--transicion);
+}
+
+nav a:hover {
+  color: var(--violeta-principal);
+}
+
+/* =========================================
+   4. HERO SECTION (Banner Imagen Completa)
+========================================= */
+.hero {
+  position: relative;
+  width: 100%;
+  display: block; 
+  padding: 0;
+  margin-top: 0;
+  background-color: var(--blanco);
+}
+
+/* Esta clase hace que la imagen se adapte pero NUNCA se recorte */
+.banner-full {
+  width: 100%;
+  height: auto;       /* Altura automática para mantener proporción */
+  display: block;     /* Evita espacios en blanco debajo */
+  object-fit: contain; /* Muestra la imagen entera */
+}
+
+/* Flecha flotante */
+.arrow-down {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.5rem;
+  animation: bounce 2s infinite;
+  color: var(--violeta-principal);
+  z-index: 10;
+  cursor: pointer;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+  40% {transform: translateY(-10px) translateX(-50%);}
+  60% {transform: translateY(-5px) translateX(-50%);}
+}
+
+/* =========================================
+   5. SECCIÓN PASOS
+========================================= */
+.pasos {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 80px 20px;
+  background: var(--blanco);
+}
+
+.paso {
+  width: 220px;
+  padding: 30px 20px;
+  background: var(--blanco);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-suave);
+  text-align: center;
+  transition: var(--transicion);
+  border: 1px solid #eee;
+}
+
+.paso:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--sombra-hover);
+}
+
+/* Aseguramos que el contenedor del logo tenga espacio pero no empuje el alto del header */
+.logo {
+  position: relative; /* Necesario para que la imagen se posicione respecto a esto */
+  width: 140px;       /* Reservamos espacio horizontal para que el menú no se le pegue */
+  height: 100%;       /* Ocupa el alto del header */
+  display: flex;
+  align-items: flex-start; /* Alineamos arriba */
+}
+
+.logo img {
+  position: absolute;  /* Sacamos la imagen del flujo normal para que no agrande el header */
+  top: 0;              /* Pegado al borde superior */
+  left: 0;
+  
+  /* AUMENTAMOS EL TAMAÑO */
+  height: 110px;       /* Mucho más grande que los 70px del header (ajustalo a gusto) */
+  width: auto;         /* Mantiene la proporción */
+  
+  /* ESTÉTICA DE "TARJETA" O "MEDALLA" */
+  background-color: #ffffff; /* Fondo blanco para que las letras se lean bien */
+  padding: 10px 15px;        /* Espacio aireado alrededor del logo */
+  
+  /* Bordes redondeados solo abajo para efecto "etiqueta" */
+  border-radius: 0 0 15px 15px; 
+  
+  /* Sombra para que se destaque sobre el banner de fondo */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  
+  /* Aseguramos que esté por encima de todo */
+  z-index: 1100;
+  transition: all 0.3s ease;
+}
+
+/* Opcional: Efecto al pasar el mouse */
+.logo img:hover {
+  height: 120px; /* Crece un poquito más */
+  box-shadow: 0 8px 25px rgba(138, 43, 226, 0.3);
+}
+
+.paso h4 {
+  color: var(--violeta-principal);
+  margin-bottom: 10px;
+}
+
+/* =========================================
+   6. FUNDAMENTACIÓN Y TEXTOS (MODIFICADO)
+========================================= */
+
+/* Estilo específico para FUNDAMENTACIÓN con imagen de fondo */
+.fundamentacion {
+  padding: 100px 20px;
+  position: relative;
+  
+  /* IMPORTANTE: Cambiá 'fondo-maraton.jpg' por el nombre real de tu imagen */
+  background-image: 
+    linear-gradient(135deg, rgba(46, 139, 87, 0.85), rgba(138, 43, 226, 0.85)),
+    url('imagenes/banners/Carrera.webp'); 
+    
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Efecto Parallax */
+}
+
+/* Estilo para la FECHA (mantiene el color liso original) */
+.fecha-section {
+  padding: 80px 20px;
+  background-color: var(--violeta-claro);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Estilos generales de Títulos H2 */
+section h2 {
+  text-align: center;
+  color: var(--violeta-principal);
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+section h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--gradiente-principal);
+  border-radius: 2px;
+}
+
+/* Corrección de color SOLO para el título de Fundamentación */
+.fundamentacion h2 {
+  color: var(--blanco) !important; /* Forzamos blanco para contraste */
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.fundamentacion h2::after {
+  background: var(--blanco); /* La rayita blanca también */
+}
+
+/* Caja de contenido de la fundamentación */
+.fundamentacion-content {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 50px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.fecha-card {
+  background: var(--blanco);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: var(--sombra-suave);
+}
+
+.destacado {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--violeta-principal);
+  text-align: center;
+  margin-top: 20px;
+  font-size: 1.1rem;
+}
+
+/* =========================================
+   7. RECORRIDOS
+========================================= */
+.recorridos-detallados {
+  padding: 80px 20px;
+  background: var(--blanco);
+}
+
+.recorridos-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.tab-button {
+  background: var(--gris-claro) !important;
+  color: var(--gris-medio) !important;
+  box-shadow: none !important;
+  border: 2px solid transparent;
+}
+
+.tab-button.active {
+  background: var(--violeta-claro) !important;
+  color: var(--violeta-principal) !important;
+  border-color: var(--violeta-principal);
+  font-weight: bold;
+}
+
+.tab-content {
+  background: var(--blanco);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+}
+
+.tab-pane {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.recorrido-mapa {
+  max-width: 650px;
+  margin: 0 auto 30px;
+}
+
+.recorrido-mapa img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  border: 4px solid var(--blanco);
+}
+
+/* =========================================
+   8. FECHA
+========================================= */
+.fecha-info {
+  display: flex;
+  justify-content: center;
+}
+
+.fecha-card {
+  text-align: center;
+  max-width: 600px;
+  border-top: 6px solid var(--verde-muni);
+}
+
+.fecha-card h3 {
+  font-size: 2rem;
+  color: var(--verde-muni);
+  margin-bottom: 15px;
+}
+
+/* =========================================
+   9. FORMULARIO (MODIFICADO)
+========================================= */
+.form-section {
+  padding: 80px 20px;
+  /* CAMBIO: Usamos el violeta claro para unificar con la fecha */
+  background-color: var(--violeta-claro);
+}
+
+form {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px;
+  background: var(--blanco);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  border: 1px solid #e0e0e0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--gris-oscuro);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid var(--gris-borde);
+  border-radius: 10px;
+  background-color: #ffffff;
+  font-size: 1rem;
+  color: #333;
+  transition: var(--transicion);
+}
+
+form input:focus,
+form select:focus {
+  outline: none;
+  border-color: var(--violeta-principal);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(138, 43, 226, 0.15);
+}
+
+form button {
+  width: 100%;
+  margin-top: 20px;
+  font-size: 1.1rem !important;
+  padding: 16px !important;
+}
+
+/* Estilos para reCAPTCHA */
+.g-recaptcha {
+  transform: scale(0.9);
+  transform-origin: 0 0;
+  margin: 10px 0;
+}
+
+.g-recaptcha div {
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .g-recaptcha {
+    transform: scale(0.85);
+  }
+}
+
+/* Mensaje de error del CAPTCHA */
+#captcha-error {
+  color: #f44336;
+  font-size: 0.9em;
+  margin-top: 5px;
+  font-weight: bold;
+  display: none;
+}
+
+#qr-container {
+  text-align: center;
+  max-width: 600px;
+  margin: 40px auto 0;
+  padding: 40px;
+  background: var(--blanco);
+  border-radius: 20px;
+  box-shadow: var(--sombra-suave);
+  border-top: 6px solid var(--violeta-principal);
+}
+
+#qr {
+  display: inline-block;
+  margin: 20px 0;
+  padding: 15px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.info-adicional {
+  background: var(--verde-claro);
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.hidden { display: none !important; }
+
+/* =========================================
+   10. CONTACTOS
+========================================= */
+.contactos {
+  padding: 80px 20px;
+  background: var(--blanco);
+}
+
+.contactos-container {
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.contacto-card {
+  width: 100%;
+  max-width: 500px; 
+  background: var(--blanco);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: var(--sombra-suave);
+  text-align: center;
+  border-top: 4px solid var(--violeta-principal);
+  transition: var(--transicion);
+}
+
+.contacto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sombra-hover);
+}
+
+.contacto-card p a {
+  color: var(--gris-oscuro);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+  word-break: break-word; 
+}
+
+.contacto-card p a:hover {
+  color: var(--violeta-principal);
+}
+
+.contacto-card p i {
+  color: var(--verde-muni);
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.contacto-card h3 {
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   11. REDES
+========================================= */
+.redes {
+  padding: 60px 20px;
+  background: var(--gradiente-principal);
+  text-align: center;
+  color: #ffffff;
+}
+
+.redes h2 {
+  color: #ffffff;
+  margin-bottom: 40px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  font-size: 2.5rem;
+}
+
+.redes-grid-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.redes-grupo {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.redes-grupo h3 {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 10px;
+  width: 100%; 
+  max-width: 300px;
+}
+
+.redes-separador {
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.3);
+  height: 150px; 
+  align-self: center;
+}
+
+.redes-sociales {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.red-social {
+  background: rgba(255, 255, 255, 0.15); 
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: var(--transicion);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(5px); 
+}
+
+.red-social:hover {
+  background: #ffffff;
+  color: var(--violeta-principal);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  border-color: #ffffff;
+}
+
+.red-social i { font-size: 1.1rem; }
+
+@media (max-width: 768px) {
+  .redes-grid-container {
+    flex-direction: column; 
+    align-items: center;
+    gap: 50px;
+  }
+  
+  .redes-separador {
+    width: 80%; 
+    height: 1px;
+  }
+  
+  .redes-grupo h3 {
+    font-size: 1.1rem;
+  }
+}
+
+/* =========================================
+   12. FOOTER
+========================================= */
+footer {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 4px solid var(--verde-muni);
+}
+
+.footer-logos {
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-logos img {
+  max-height: 60px;
+  width: auto
+}
+footer p {
+  font-size: 0.9rem;
+  color: #bbbbbb;
+} 
+
+/* =========================================
+   13. RESPONSIVE
+========================================= */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    height: auto;
+    padding: 15px;
+  }
+
+  nav ul {
+    margin-top: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .form-grid { grid-template-columns: 1fr; }
+  
+  .recorridos-tabs { flex-wrap: wrap; }
+  
+  .tab-button { width: 100%; }
+
+  .contacto-card { width: 100%; max-width: none; }
+}
+
+#btn-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  padding: 0 !important;
+  font-size: 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
